@@ -1,0 +1,4 @@
+row,field,current_value,proposed_value,evidence,decision,decided_at
+169,product,LOGIC_B,LOGIC-B,The other 7 steps of L26052 are all LOGIC-B.,approved,2026-12-19T15:10:56
+176,product,Dram-A ,DRAM-A,The other 7 steps of L26062 are all DRAM-A.,approved,2026-12-19T15:11:30
+396,product,UNKNOWN,DRAM-A,The other 7 steps of L26111 are all DRAM-A.,rejected,2026-12-19T15:11:35

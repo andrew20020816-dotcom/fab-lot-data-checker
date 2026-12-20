@@ -1,0 +1,32 @@
+row,lot_id,step_no,step_name,check,severity,detail
+13,L26008,4,Etch,missing_track_out,block,Step has a track-in but no track-out
+53,L26030,8,Metrology,track_out_before_track_in,block,Track-out 2026-10-03 13:36:00 is before track-in 2026-10-03 15:58:00
+366,L26046,3,Lithography,track_out_before_track_in,block,Track-out 2026-10-23 22:55:00 is before track-in 2026-10-24 00:14:00
+128,L26047,2,Oxidation,invalid_wafer_qty,block,Wafer qty 50 outside 1-25
+66,L26058,2,Oxidation,missing_track_out,block,Step has a track-in but no track-out
+364,L26061,6,Deposition,missing_track_out,block,Step has a track-in but no track-out
+145,L26066,7,CMP,invalid_wafer_qty,block,Wafer qty 250 outside 1-25
+380,L26075,7,CMP,track_out_before_track_in,block,Track-out 2026-10-03 22:33:00 is before track-in 2026-10-04 00:22:00
+281,L26077,2,Oxidation,invalid_wafer_qty,block,Wafer qty 0 outside 1-25
+879,L26096,4,Etch,missing_track_out,block,Step has a track-in but no track-out
+75,L26101,1,Clean,invalid_wafer_qty,block,Wafer qty 0 outside 1-25
+846,L26101,5,Implant,track_out_before_track_in,block,Track-out 2026-10-20 12:44:00 is before track-in 2026-10-20 13:21:00
+338,L26101,6,Deposition,track_out_before_track_in,block,Track-out 2026-10-20 15:48:00 is before track-in 2026-10-20 16:44:00
+541,L26058,1,Clean,duplicate_record,fix,Exact copy of an earlier row
+867,L26064,4,Etch,duplicate_record,fix,Exact copy of an earlier row
+930,L26093,4,Etch,duplicate_record,fix,Exact copy of an earlier row
+258,L26119,7,CMP,duplicate_record,fix,Exact copy of an earlier row
+472,L26001,8,Metrology,missing_tool_id,review,No tool recorded for this step
+615,L26003,3,Lithography,missing_tool_id,review,No tool recorded for this step
+538,L26005,7,CMP,extreme_step_duration,review,Step took 91 h (limit 48 h)
+733,L26014,1,Clean,missing_tool_id,review,No tool recorded for this step
+824,L26016,7,CMP,missing_tool_id,review,No tool recorded for this step
+169,L26052,5,Implant,unknown_product,review,Product 'LOGIC_B' not in master data
+176,L26062,6,Deposition,unknown_product,review,Product 'Dram-A ' not in master data
+807,L26080,3,Lithography,extreme_step_duration,review,Step took 112 h (limit 48 h)
+744,L26084,5,Implant,missing_tool_id,review,No tool recorded for this step
+142,L26094,7,CMP,extreme_step_duration,review,Step took 87 h (limit 48 h)
+336,L26102,5,Implant,extreme_step_duration,review,Step took 118 h (limit 48 h)
+437,L26110,8,Metrology,missing_tool_id,review,No tool recorded for this step
+396,L26111,3,Lithography,unknown_product,review,Product 'UNKNOWN' not in master data
+47,L26118,6,Deposition,extreme_step_duration,review,Step took 64 h (limit 48 h)
