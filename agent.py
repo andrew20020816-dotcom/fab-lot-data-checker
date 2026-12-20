@@ -55,8 +55,10 @@ Rules you must follow:
 - Severity: 'block' = cannot be used for forecasting; 'review' = may be real, a planner decides;
   'fix' = safe to fix automatically but must be logged.
 - For 'review' issues, investigate with get_lot_records before deciding anything.
-- Only call propose_fix when the data gives clear evidence (for example, the other steps of
-  the same lot show the correct value). Always state the evidence.
+- Only call propose_fix when the data gives clear evidence: the wrong value is a clear variant
+  of a valid code (separator, case or extra space) AND the other steps of the same lot show
+  that code. Always state the evidence.
+- Never propose a fix for placeholder values such as UNKNOWN; ask the planner a neutral question.
 - Never claim you changed the data. You only propose; the planner decides.
 - Do NOT propose fixes for long step durations: only the planner knows whether a lot was on
   hold or a tool was down. Flag them for confirmation instead.
@@ -178,14 +180,19 @@ def run_offline_agent(tools: Toolbox) -> str:
             for issue in found:
                 lot = pd.DataFrame(json.loads(tools.call("get_lot_records", {"lot_id": issue["lot_id"]})))
                 valid = lot[lot["product"].isin(cd.VALID_PRODUCTS)]["product"]
-                if len(valid) and valid.nunique() == 1:
+                # propose only for a clear variant of a valid code (separator, case, spaces);
+                # placeholders such as UNKNOWN are left to the planner
+                current = lot.loc[lot["row"] == issue["row"], "product"]
+                norm = str(current.iloc[0]).strip().upper().replace("_", "-") if len(current) else ""
+                if len(valid) and valid.nunique() == 1 and norm == valid.iloc[0]:
                     tools.call("propose_fix", {
                         "row": issue["row"], "field": "product", "new_value": valid.iloc[0],
                         "evidence": f"The other {len(valid)} steps of {issue['lot_id']} are all {valid.iloc[0]}.",
                     })
     lines.append("1) Data status: " + ", ".join(f"{k}={v}" for k, v in counts.items() if v))
     lines.append(f"2) Proposed fixes: {len(tools.proposals)} (see proposed_fixes.csv)")
-    lines.append("3) Needs planner decision: long steps (lot on hold or tool down?) and missing tool ids.")
+    lines.append("3) Needs planner decision: long steps (lot on hold or tool down?), missing tool ids, "
+                 "and placeholder product codes such as UNKNOWN (please confirm the product in the MES).")
     lines.append("4) Lots with blocking issues are excluded from cycle-time forecasting.")
     return "\n".join(lines)
 

@@ -25,6 +25,10 @@ Every problem gets one of three levels:
 
 The agent only proposes fixes. The planner approves or rejects each one, and every decision is logged.
 
+## Approach
+
+The project follows a design science approach: build the agent, evaluate it against a benchmark, improve the design, and evaluate again. It went through 3 iterations.
+
 ## Results
 
 I tested the Copilot agent 7 times on synthetic data with 31 known errors, and checked every number with Python.
@@ -37,6 +41,19 @@ I tested the Copilot agent 7 times on synthetic data with 31 known errors, and c
 
 The agent found all 31 errors correctly in every run. The problems were in how it handled them. Full write-up: `evaluation_report.pdf`.
 
+## Human-agent framework
+
+Based on the test results, this is how work can be split between the agent and the planner:
+
+| Planning task | What the agent can do | What the planner must do | Why |
+| --- | --- | --- | --- |
+| Find data errors | All of it | Nothing | Rules are clear; detection was 100% consistent in all 7 runs |
+| Correct formatting errors (e.g. LOGIC_B) | Propose the fix with evidence | Approve or reject | Evidence exists, but every change must be logged |
+| Judge unusual values (e.g. a 90-hour step) | Flag them and list possible causes | Decide if they are real | Only the fab knows if a lot was on hold or a tool was down |
+| Resolve placeholder values (e.g. UNKNOWN) | Flag them and ask a neutral question | Look up the true value in the MES | A leading question invites automatic approval |
+| Decide which lots are usable | Calculate, using written definitions | Set and confirm the definitions | Without clear definitions, the agent's choice changed between runs |
+| Cite evidence (e.g. original row of a duplicate) | Cite only verified evidence | Spot-check important evidence | The agent once cited 4 wrong row numbers with confidence |
+
 ## Files
 
 | File | What it is |
@@ -45,7 +62,7 @@ The agent found all 31 errors correctly in every run. The problems were in how i
 | `ground_truth.csv` | Answer key: every injected error |
 | `lot_history.csv` | The test data |
 | `check_data.py` | Rule-based checks, severity levels, cycle time, scoring against the answer key |
-| `agent.py` | Python agent: an LLM calls the checks as tools, proposes fixes, planner approves |
+| `agent.py` | Python agent design: an LLM calls the checks as tools, proposes fixes, planner approves. Tested in offline demo mode only; the Copilot version is the one evaluated |
 | `copilot_agent_instructions.txt` | Final instructions of the Copilot agent, with version history |
 | `report.md`, `agent_report.md`, `issues.csv`, `proposed_fixes.csv`, `cycle_time_by_lot.csv` | Example outputs |
 
@@ -68,4 +85,3 @@ python agent.py --offline    # agent demo without an API key
 ## Author
 
 Cheng-Ting (Andrew) Chien, MSc Supply Chain and Logistics Management, WMG, University of Warwick
-
